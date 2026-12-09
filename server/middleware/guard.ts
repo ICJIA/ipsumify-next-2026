@@ -18,7 +18,7 @@ import { defineEventHandler, sendRedirect, setResponseHeader, setResponseHeaders
 /** Paths the function has a real answer for. */
 const SERVED = new Set(['/', '/technical-details', '/api/generate', '/robots.txt', '/sitemap.xml'])
 /** Build-time and framework paths (the prerenderer, the sitemap stylesheet). */
-const SERVED_PREFIXES = ['/_nuxt/', '/__nuxt', '/__sitemap__/', '/_fonts/', '/_ipx/']
+const SERVED_PREFIXES = ['/_nuxt/', '/__nuxt', '/__sitemap__/', '/_ipx/']
 
 export default defineEventHandler((event) => {
   setResponseHeaders(event, {
