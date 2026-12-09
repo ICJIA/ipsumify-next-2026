@@ -54,7 +54,7 @@ Instead, please report them by:
 
 ### For Contributors
 
-- Never commit sensitive data (API keys, passwords, tokens)
+- Never commit sensitive data (API keys, passwords, tokens). Push protection will reject a push that contains a recognized secret; if that happens, remove the secret from the commit and rotate it rather than bypassing the block
 - Use `.env.local` for local secrets (never committed)
 - Follow OWASP guidelines for web security
 - Run security audits with `yarn audit`
@@ -82,6 +82,16 @@ Ipsumify implements several security measures:
 - No server-side data storage
 - The page is prerendered and static. The server code is one stateless Netlify Function: it runs `GET /api/generate`, which parses its query string strictly and reads no user data; serves `robots.txt` and `sitemap.xml`; and answers every other URL with a 404. It sets security headers on everything it returns
 
+### Repository Security
+
+These GitHub settings are enabled on the repository:
+
+- **Secret scanning**: GitHub scans the full history and every new push for known secret formats (API keys, tokens, private keys) and raises an alert for any it finds
+- **Push protection**: a push that contains a recognized secret is rejected before it reaches GitHub, with the file and line named. A false positive can be bypassed with a stated reason
+- **Dependabot alerts and security updates**: known vulnerabilities in dependencies are flagged, and pull requests open to fix them
+
+Secret validity checks, which test whether a found secret is still live, are not enabled. They need GitHub Secret Protection, which is not on this organization's plan; treat any secret alert as live and revoke the secret.
+
 Every audit, with each finding and its fix, is in the [README](README.md#security-and-logic-audits), newest first.
 
 ## Known Limitations
@@ -102,7 +112,9 @@ Every audit, with each finding and its fix, is in the [README](README.md#securit
 
 We regularly monitor and update dependencies for security vulnerabilities:
 
-- Automated updates via Dependabot
+- Automated alerts and updates via Dependabot
+- `yarn audit` must report no vulnerabilities before a release
+- Where a fix exists only in a newer major version than a dependency asks for, a scoped entry in `package.json` `resolutions` pins the fixed version; remove it once the dependency catches up
 - Manual security audits quarterly
 - Zero-tolerance for high-severity vulnerabilities
 
