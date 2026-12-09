@@ -413,7 +413,8 @@ A share link shows exactly what it describes: anything it leaves out is at its d
 | [Nuxt UI](https://ui.nuxt.com/)               | 4.x     | Beautiful UI component library             |
 | [Tailwind CSS](https://tailwindcss.com/)      | 4.x     | Utility-first CSS framework                |
 | [TypeScript](https://www.typescriptlang.org/) | 5.x     | Type-safe JavaScript                       |
-| [@nuxtjs/seo](https://nuxtseo.com/)           | 3.x     | SEO module with sitemap and robots.txt     |
+| [@nuxtjs/robots](https://nuxtseo.com/robots)  | 7.x     | robots.txt and the robots meta tag         |
+| [@nuxtjs/sitemap](https://nuxtseo.com/sitemap)| 9.x     | sitemap.xml with a styled (XSL) view       |
 | [@nuxt/eslint](https://eslint.nuxt.com/)      | 1.x     | ESLint integration with Nuxt flat config   |
 | [marked](https://marked.js.org/)              | 17.x    | Markdown-to-HTML for Copy as HTML and the API's `html` format |
 | [Vitest](https://vitest.dev/)                 | 4.x     | Unit tests (with happy-dom)                |
@@ -616,9 +617,9 @@ If you modify SEO tags, update them in **both** places:
 - `nuxt.config.ts` → `app.head.meta` (for crawlers)
 - `app/pages/index.vue` → `useSeoMeta()` (for client-side SPA navigation)
 
-`app/app.vue` adds two client-side corrections for `@nuxtjs/seo` under `ssr: false`: an absolute `rel=canonical` (the module would otherwise emit a relative one), and a plain `%s` title template (the module's default leaves a literal `%siteName` in the tab title).
+`app/app.vue` keeps `rel=canonical` absolute and correct as the client navigates between pages, and pins the title template to a plain `%s`.
 
-**Note:** The `@nuxtjs/seo` module's `nuxt-seo-utils` auto-detects files like `og-image.png` in the `public/` directory and injects `og:image` tags with relative paths. To prevent this, ensure `app.head` already includes an `og:image` tag with an absolute URL — the module skips auto-injection when it detects an existing tag.
+The site uses only the robots and sitemap modules from Nuxt SEO, not the full `@nuxtjs/seo` bundle (removed in 2.7.2): social cards, structured data and meta tags are written by hand in `app.head`, so the bundle's OG image generator, schema.org and SEO-utils modules did nothing here but add dependencies.
 
 ## Accessibility & Quality Scores
 

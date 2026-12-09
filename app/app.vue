@@ -10,10 +10,10 @@ import config from "../ipsumify.config";
 const route = useRoute();
 
 /**
- * Absolute canonical URL. With `ssr: false`, @nuxtjs/seo's automatic canonical
- * resolves to a relative path ("/") on the client (its site-URL resolver returns
- * empty), which Lighthouse flags as an invalid canonical. This high-priority entry
- * wins unhead's dedupe so the rendered canonical stays absolute.
+ * Absolute canonical URL for the current route. The prerendered shell carries the
+ * canonical from app.head (swapped per page in nuxt.config.ts); this keeps it
+ * absolute and correct as the client navigates between pages. (It was first added
+ * because @nuxtjs/seo, removed in 2.7.2, emitted a relative one under `ssr: false`.)
  */
 const canonicalHref = computed(() => {
   // One address per page: /technical-details/ and /technical-details are the same
@@ -22,11 +22,10 @@ const canonicalHref = computed(() => {
 });
 
 /**
- * Plain title template. @nuxtjs/seo's default, "%s %separator %siteName", never
- * resolves `%siteName` on the client with `ssr: false` (nuxt-site-config only
- * sends the site name when `process.env.NUXT_NO_SSR` is set, which Nuxt 4.3 no
- * longer provides at runtime), so the tab read "… | %siteName". The title
- * already names the site, so it is used as-is.
+ * Plain title template: every page title already names the site, so it is used
+ * as-is. (This guarded against @nuxtjs/seo's "%s %separator %siteName", which left
+ * a literal "%siteName" in the tab under `ssr: false`; kept so no module can
+ * reintroduce a template.)
  */
 useHead({
   titleTemplate: "%s",

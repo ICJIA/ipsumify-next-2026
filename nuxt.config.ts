@@ -15,7 +15,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2026-02-02',
   devtools: { enabled: false },
 
-  modules: ['@nuxt/ui', '@nuxtjs/seo', '@nuxt/eslint'],
+  modules: ['@nuxt/ui', '@nuxtjs/robots', '@nuxtjs/sitemap', '@nuxt/eslint'],
 
   css: ['~/assets/css/main.css'],
 
@@ -98,6 +98,8 @@ export default defineNuxtConfig({
   // Sitemap configuration
   sitemap: {
     autoLastmod: true,
+    // v9 turns the styled (XSL) view off by default; keep it.
+    xsl: true,
     xslColumns: [
       { label: 'URL', width: '65%' },
       { label: 'Last Modified', width: '35%' }
@@ -108,11 +110,6 @@ export default defineNuxtConfig({
   routeRules: {
     '/': { prerender: true },
     '/technical-details': { prerender: true }
-  },
-
-  // OG Image generation disabled — we define static OG/Twitter tags in app.head
-  ogImage: {
-    enabled: false
   },
 
   app: {

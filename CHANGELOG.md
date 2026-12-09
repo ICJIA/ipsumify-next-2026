@@ -5,6 +5,25 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.7.2] - 2026-12-09
+
+### Security
+- **All 20 open Dependabot alerts resolved** (11 high, 8 medium, 1 low). Every one was in a transitive dependency; none was in code the site runs in the browser, and the generator itself is unchanged.
+  - **`@nuxtjs/seo` replaced by the two modules the site actually uses, `@nuxtjs/robots` 7 and `@nuxtjs/sitemap` 9.** The bundle pulled in `nuxt-og-image` 5 (three advisories: reflected XSS, SSRF, unbounded image dimensions) and `satori` (improper SVG escaping), although OG image generation was switched off here. Social cards, structured data and meta tags were already written by hand in `app.head`, so the bundle's OG image, schema.org and SEO-utils modules are gone along with their dependencies.
+  - **`tar` 7.5.22 → 8.1.5** (ten advisories: symlink escapes from the extraction directory, PAX header smuggling, crashes and deadlocks), through a `resolutions` entry; it is reached only through `@vercel/nft`'s `@mapbox/node-pre-gyp` at build time.
+  - **`glob` 13 → 14.0.9 and `minimatch` 10.2.6 / 11.0.5 → 11.0.12** (ReDoS-class advisories), through `resolutions` scoped to the packages that asked for the old majors (`js-beautify`, `editorconfig`, `@typescript-eslint/typescript-estree`, `eslint-plugin-import-x`, `readdir-glob`). ESLint's own `minimatch` 3 is outside the advisories' ranges and is left alone.
+  - **`terser` 5.51.4, `fast-xml-parser` 5.12.1, and the `esbuild` 0.27 copy under `fontless` removed**, by updating within range.
+  - Two advisories `yarn audit` reported that Dependabot had not yet raised, both in test and lint tooling: **`cross-spawn` 7.1.2** (Windows command injection; under ESLint) and **`ws` 8.23.1** (pong-flood memory exhaustion; under happy-dom). `yarn audit` now reports 0 vulnerabilities.
+- Nuxt 4.6.4 → 4.7.1 and Nuxt UI 4.12.0 → 4.13.1, within range.
+
+### Changed
+- `@nuxtjs/sitemap` 9 turns the styled (XSL) sitemap view off by default; `nuxt.config.ts` turns it back on, so `/sitemap.xml` still opens as a readable table.
+- The robots module now also writes `<meta name="robots" content="index, follow, …">` into each page, and the prerendered pages carry one more inline script (site config), which `scripts/write-csp.mjs` hashes into the policy like the others.
+
+Verified before release: lint, typecheck, 128 tests and both builds pass; a server build answers `/`, `/technical-details`, `/robots.txt`, `/sitemap.xml` (with its stylesheet) and `/api/generate` as before, and unknown paths still 404.
+
+The npm package is unchanged and was not republished.
+
 ## [2.7.1] - 2026-11-10
 
 ### Fixed
@@ -201,7 +220,8 @@ Verified locally before release: `yarn install --frozen-lockfile`, `yarn lint`, 
 - SSR-safe generation with seeded random number generator
 - Netlify deployment configuration
 
-[Unreleased]: https://github.com/ICJIA/ipsumify-next-2026/compare/v2.7.1...HEAD
+[Unreleased]: https://github.com/ICJIA/ipsumify-next-2026/compare/v2.7.2...HEAD
+[2.7.2]: https://github.com/ICJIA/ipsumify-next-2026/compare/v2.7.1...v2.7.2
 [2.7.1]: https://github.com/ICJIA/ipsumify-next-2026/compare/v2.7.0...v2.7.1
 [2.7.0]: https://github.com/ICJIA/ipsumify-next-2026/compare/v2.6.1...v2.7.0
 [2.6.1]: https://github.com/ICJIA/ipsumify-next-2026/compare/v2.6.0...v2.6.1
