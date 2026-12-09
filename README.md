@@ -4,7 +4,7 @@
 [![Nuxt 4](https://img.shields.io/badge/Nuxt-4.x-00DC82?style=flat&logo=nuxt.js&logoColor=white)](https://nuxt.com/)
 [![Nuxt UI](https://img.shields.io/badge/Nuxt_UI-4.x-00DC82?style=flat&logo=nuxt.js&logoColor=white)](https://ui.nuxt.com/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.x-38B2AC?style=flat&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.x-3178C6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-6.x-3178C6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Netlify Status](https://api.netlify.com/api/v1/badges/e40ece77-035e-472f-9f18-87a6e7264832/deploy-status)](https://app.netlify.com/projects/ipsumify/deploys)
 
@@ -412,11 +412,11 @@ A share link shows exactly what it describes: anything it leaves out is at its d
 | [Nuxt](https://nuxt.com/)                     | 4.x     | Vue.js meta-framework                      |
 | [Nuxt UI](https://ui.nuxt.com/)               | 4.x     | Beautiful UI component library             |
 | [Tailwind CSS](https://tailwindcss.com/)      | 4.x     | Utility-first CSS framework                |
-| [TypeScript](https://www.typescriptlang.org/) | 5.x     | Type-safe JavaScript                       |
+| [TypeScript](https://www.typescriptlang.org/) | 6.x     | Type-safe JavaScript                       |
 | [@nuxtjs/robots](https://nuxtseo.com/robots)  | 7.x     | robots.txt and the robots meta tag         |
 | [@nuxtjs/sitemap](https://nuxtseo.com/sitemap)| 9.x     | sitemap.xml with a styled (XSL) view       |
 | [@nuxt/eslint](https://eslint.nuxt.com/)      | 1.x     | ESLint integration with Nuxt flat config   |
-| [marked](https://marked.js.org/)              | 17.x    | Markdown-to-HTML for Copy as HTML and the API's `html` format |
+| [marked](https://marked.js.org/)              | 18.x    | Markdown-to-HTML for Copy as HTML and the API's `html` format |
 | [Vitest](https://vitest.dev/)                 | 4.x     | Unit tests (with happy-dom)                |
 | [Lucide Icons](https://lucide.dev/)           | -       | Beautiful open-source icons                |
 

@@ -5,6 +5,21 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.7.3] - 2026-12-09
+
+### Changed
+- **marked 17 → 18**, which renders the HTML for Copy as HTML, the API's `html` format and the npm package's `--format html`. marked 18's breaking change trims trailing blank lines from block tokens; the generator's HTML is byte-for-byte the same as before across 17,100 cases (every theme, 60 seeds, 1, 5 and 20 blocks, and a spread of markdown options with and without no-wrap).
+- **ESLint 9 → 10 and TypeScript 5.9 → 6.0** (development only). Lint and typecheck pass unchanged, and both still fail on a deliberately broken file.
+- **`nuxt typecheck` now covers the server.** `tsconfig.json` uses Nuxt 4's project references (app, server, shared, node) instead of the single combined config, which left `server/` (the API route and the request guard) unchecked. It passes with no errors.
+- CI: `actions/checkout` 7.0.1, `actions/setup-node` 7.2.0, `codecov/codecov-action` 7.1.1. The server guard no longer lists `/_fonts/`, which Nuxt Fonts stopped using (fonts are under `/_nuxt/`).
+
+### Security
+- Secret scanning is enabled on the repository.
+
+Verified before release: lint, typecheck, 128 tests and both builds pass; every inline script on both prerendered pages is in the generated CSP; `yarn audit` reports 0 vulnerabilities.
+
+The npm package was not republished: its output is unchanged.
+
 ## [2.7.2] - 2026-12-09
 
 ### Security
@@ -220,7 +235,8 @@ Verified locally before release: `yarn install --frozen-lockfile`, `yarn lint`, 
 - SSR-safe generation with seeded random number generator
 - Netlify deployment configuration
 
-[Unreleased]: https://github.com/ICJIA/ipsumify-next-2026/compare/v2.7.2...HEAD
+[Unreleased]: https://github.com/ICJIA/ipsumify-next-2026/compare/v2.7.3...HEAD
+[2.7.3]: https://github.com/ICJIA/ipsumify-next-2026/compare/v2.7.2...v2.7.3
 [2.7.2]: https://github.com/ICJIA/ipsumify-next-2026/compare/v2.7.1...v2.7.2
 [2.7.1]: https://github.com/ICJIA/ipsumify-next-2026/compare/v2.7.0...v2.7.1
 [2.7.0]: https://github.com/ICJIA/ipsumify-next-2026/compare/v2.6.1...v2.7.0
