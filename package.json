@@ -30,7 +30,7 @@
     "@nuxt/ui": "^4",
     "@nuxtjs/robots": "^7.1.0",
     "@nuxtjs/sitemap": "^9.3.0",
-    "marked": "^17.0.2",
+    "marked": "^18.4.0",
     "nuxt": "^4",
     "tailwindcss": "^4"
   },
