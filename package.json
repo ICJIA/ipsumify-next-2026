@@ -28,8 +28,8 @@
   },
   "dependencies": {
     "@nuxt/ui": "^4",
-    "@nuxtjs/robots": "^7.1.0",
-    "@nuxtjs/sitemap": "^9.3.0",
+    "@nuxtjs/robots": "^7.3.0",
+    "@nuxtjs/sitemap": "^9.4.0",
     "marked": "^18",
     "nuxt": "^4",
     "tailwindcss": "^4"
